@@ -77,7 +77,7 @@ function secp256k1_ecdsa_sign(string $msghash32, string $seckey32): secp256k1_ec
 function secp256k1_ecdsa_verify(secp256k1_ecdsa_signature $sig, string $msghash32, secp256k1_pubkey $pubkey): bool {}
 
 #if defined(HAVE_SECP256K1_ECDH)
-function secp256k1_ecdh(secp256k1_pubkey $pubkey, string $seckey32): string|false {}
+function secp256k1_ecdh(secp256k1_pubkey $pubkey, string $seckey32, bool $raw = false): string|false {}
 #endif
 
 #if defined(HAVE_SECP256K1_EXTRAKEYS)
