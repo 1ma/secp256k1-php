@@ -35,7 +35,7 @@ jobs:
       - name: Make sure that the extension loads and the job doesn't pass with all tests skipped
         run: php -d extension=modules/secp256k1.so --ri secp256k1
       - run: |
-          php -v
+          sudo apt-get update
           sudo apt-get install valgrind
           composer ext:test-valgrind
   coverage:
@@ -51,6 +51,7 @@ jobs:
         with:
           php-version: '8.6'
       - run: |
+          sudo apt-get update
           sudo apt install lcov
           composer secp256k1:build
           composer ext:build-cov
