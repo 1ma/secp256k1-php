@@ -120,8 +120,8 @@ PHP_GINIT_FUNCTION(secp256k1)
 
 	secp256k1_globals->ctx = secp256k1_context_create(SECP256K1_CONTEXT_NONE);
 
-	if (php_random_bytes_throw(seed, sizeof(seed)) == SUCCESS
-			&& !secp256k1_context_randomize(secp256k1_globals->ctx, seed)) {
+	if (php_random_bytes_throw(seed, sizeof(seed)) != SUCCESS
+			|| !secp256k1_context_randomize(secp256k1_globals->ctx, seed)) {
 		php_error_docref(NULL, E_WARNING, "secp256k1: failed to randomize context");
 	}
 
